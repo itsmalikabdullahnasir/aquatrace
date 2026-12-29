@@ -181,7 +181,7 @@ export function WellGame({ districts, outlines }: { districts: GameDistrict[]; o
     <section ref={box} className="bg-paper pb-10">
       <h1 className="sr-only">{t("Ten years, one well", "دس سال، ایک کنواں")}</h1>
       <div className="wrap flex flex-wrap items-center gap-x-7 gap-y-1 py-2.5">
-        <p className="flex items-baseline gap-2.5 font-head"><span className="text-3xl font-bold tabular-nums sm:text-4xl">{year}</span><span className="text-lg">{place(d)}</span></p>
+        <p className="flex items-baseline gap-2.5 font-head"><span className="text-3xl font-bold tabular-nums sm:text-4xl">{year}</span><span className="font-word text-lg">{place(d)}</span></p>
         <ol className="hidden gap-1.5 sm:flex" aria-hidden>
           {Array.from({ length: YEARS }, (_, i) => <li key={i} className={`h-2.5 w-5 rounded-full ${i < state.turn ? "bg-water" : i === state.turn ? "bg-sand" : "bg-line"}`} />)}
         </ol>
@@ -383,7 +383,7 @@ function TheEnd({ state, d, score, best, name, again, another, choose }: { state
           <button className="btn px-7 text-lg" onClick={another}>{t("Play another district", "دوسرا ضلع کھیلیں")}</button>
           <button className="btn btn-quiet" onClick={again}>{t(`Try ${name} again`, `${name} دوبارہ کھیلیں`)}</button>
           <button className="btn btn-quiet" onClick={choose}>{t("Choose on the map", "نقشے سے چنیں")}</button>
-          <p className="text-soft">{score >= best ? t("Your best here so far, kept on this device.", "یہاں آپ کا بہترین اسکور، اسی فون میں محفوظ۔") : t(`Your best here is ${best}.`, `یہاں آپ کا بہترین اسکور ${best} ہے۔`)}</p>
+          <p className="text-soft">{score >= best ? t("Your best here so far, kept on this device.", "یہاں آپ کا بہترین اسکور، اسی ڈیوائس میں محفوظ۔") : t(`Your best here is ${best}.`, `یہاں آپ کا بہترین اسکور ${best} ہے۔`)}</p>
         </div>
         <p className="mt-6 max-w-3xl text-[.92rem] text-soft"><Simplified t={t} /></p>
       </div>

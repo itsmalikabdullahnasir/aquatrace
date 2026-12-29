@@ -31,6 +31,8 @@ html[lang="ur"] :is(h1, h2, h3) { font-family: var(--font-urdu), sans-serif; lin
 html[lang="ur"] h1 { font-size: clamp(2rem, 4.6vw, 3.6rem); }
 html[lang="ur"] h2 { font-size: clamp(1.5rem, 2.8vw, 2.1rem); }
 
+html[lang="ur"] .font-word { font-family: var(--font-urdu), sans-serif; letter-spacing: 0; }
+
 @layer components {
   .wrap { width: min(1180px, 100% - 2.5rem); margin-inline: auto; }
   .btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 46px; padding: .4rem 1.15rem; border-radius: 999px; background: var(--color-water); color: #fff; font-weight: 600; cursor: pointer; white-space: nowrap; transition: background .15s; }
@@ -59,6 +61,11 @@ input[type="range"].hours::-webkit-slider-runnable-track { height: 4px; border-r
 input[type="range"].hours::-moz-range-track { height: 4px; border-radius: 4px; background: #b9c4d8; }
 input[type="range"].hours::-webkit-slider-thumb { appearance: none; width: 26px; height: 26px; margin-top: -11px; border-radius: 50% 50% 50% 0; rotate: 135deg; background: var(--color-water); border: 0; }
 input[type="range"].hours::-moz-range-thumb { width: 24px; height: 24px; border-radius: 50%; background: var(--color-water); border: 0; }
+input[type="range"].film { appearance: none; display: block; width: calc(100% + 26px); margin-inline: -13px; height: 32px; margin-top: -4px; background: transparent; cursor: pointer; }
+input[type="range"].film::-webkit-slider-runnable-track { height: 4px; border-radius: 4px; background: #3a1c1455; }
+input[type="range"].film::-moz-range-track { height: 4px; border-radius: 4px; background: #3a1c1455; }
+input[type="range"].film::-webkit-slider-thumb { appearance: none; width: 26px; height: 26px; margin-top: -11px; border-radius: 50% 50% 50% 0; rotate: 135deg; background: #1746d1; border: 3px solid #fff; }
+input[type="range"].film::-moz-range-thumb { width: 22px; height: 22px; border-radius: 50%; background: #1746d1; border: 3px solid #fff; }
 
 @keyframes coin-pop { 0% { opacity: 0; transform: translateY(26px) scale(.6); } 18% { opacity: 1; transform: translateY(0) scale(1.08); } 75% { opacity: 1; transform: translateY(-6px); } 100% { opacity: 0; transform: translateY(-22px); } }
 .coin-pop { opacity: 0; animation: coin-pop 2.2s ease-out both; }

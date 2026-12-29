@@ -76,9 +76,9 @@ export function WaterMap() {
           const near = m.queryRenderedFeatures(e.point, { layers: ["wells"] })[0];
           const el = document.createElement("div");
           const title = document.createElement("strong");
-          title.textContent = near ? near.properties.title : p.name;
+          title.textContent = near ? near.properties.title : document.documentElement.lang === "ur" ? p.ur : p.name;
           const line = document.createElement("div");
-          line.textContent = near ? near.properties.text : `${p.per_year > 0 ? "+" : "−"}${Math.abs(p.per_year).toFixed(1)} cm a year`;
+          line.textContent = near ? near.properties.text : `${p.per_year > 0 ? "+" : "−"}${Math.abs(p.per_year).toFixed(1)} cm ${document.documentElement.lang === "ur" ? "ہر سال" : "a year"}`;
           el.append(title, line);
           tip.setLngLat(e.lngLat).setDOMContent(el).addTo(m);
         });

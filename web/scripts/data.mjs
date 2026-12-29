@@ -32,9 +32,7 @@ out("shapes.json", geo);
 // District outlines as drawing paths, for the film and the game. North is up, 100 units to a degree of latitude.
 const [WEST, NORTH, SQUEEZE] = [69.2, 37.05, Math.cos((32 * Math.PI) / 180)];
 const at = ([lon, lat]) => [Math.round((lon - WEST) * SQUEEZE * 1000) / 10, Math.round((NORTH - lat) * 1000) / 10];
-out(
-  "paths.json",
-  geo.features.map(({ properties: { slug }, geometry: g }) => {
+const outlines = geo.features.map(({ properties: { slug }, geometry: g }) => {
     const rings = (g.type === "Polygon" ? [g.coordinates] : g.coordinates).flat();
     const d = rings.map((ring) => {
       let from = [0, 0];
@@ -46,14 +44,14 @@ out(
       }).join("") + "Z";
     });
     return { slug, d: d.join("") };
-  }),
-);
+});
+out("paths.json", outlines);
 
 // Every month of every district, for the film: one list of dates, then whole tenths of a centimetre.
 const slugs = Object.keys(months);
 const dates = months[slugs[0]].map(([m]) => m);
 if (slugs.some((s) => months[s].length !== dates.length)) throw new Error("Districts have different months");
-const film = { dates, values: Object.fromEntries(slugs.map((s) => [s, months[s].map(([, v]) => Math.round(v * 10))])) };
+const film = { dates, outlines, values: Object.fromEntries(slugs.map((s) => [s, months[s].map(([, v]) => Math.round(v * 10))])) };
 writeFileSync(new URL("../public/film.json", import.meta.url), JSON.stringify(film));
 
 for (const f of geo.features) f.properties.ur = urdu[f.properties.slug] ?? f.properties.name;

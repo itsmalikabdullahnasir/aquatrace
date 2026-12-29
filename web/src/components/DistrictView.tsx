@@ -3,12 +3,12 @@ import { useEffect, useState } from "react";
 import type { District } from "@/lib/data";
 import { direction, signed } from "@/lib/data";
 import { useLang } from "./Lang";
-import { LineChart } from "./LineChart";
+import { DistrictFilm } from "./DistrictFilm";
+import Link from "next/link";
 
-const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
-const monthName = (x: number) => `${MONTHS[Math.min(11, Math.floor((x % 1) * 12))]} ${Math.floor(x)}`;
+const Range = ({ a, b, to }: { a: number; b: number; to: string }) => <span>(<bdi dir="ltr">{signed(a)}</bdi> {to} <bdi dir="ltr">{signed(b)}</bdi>)</span>;
 
-export function DistrictView({ d, months, rain }: { d: District; months: [number, number][]; rain: [number, number][] }) {
+export function DistrictView({ d, months, rain, playable }: { d: District; months: [number, number][]; rain: [number, number][]; playable: boolean }) {
   const { t } = useLang();
   const [crowd, setCrowd] = useState<{ wells: number; ft_per_year: number } | null | undefined>();
   useEffect(() => {
@@ -20,9 +20,9 @@ export function DistrictView({ d, months, rain }: { d: District; months: [number
   const mean = months.reduce((a, [, v]) => a + v, 0) / months.length;
   const maxRain = Math.max(...rain.map(([, v]) => v));
   const headline =
-    way === "falling" ? t(`${d.name} is losing water`, `${d.name} میں پانی کم ہو رہا ہے`)
-      : way === "rising" ? t(`${d.name} has gained water`, `${d.name} میں پانی بڑھا ہے`)
-        : t(`${d.name} shows no clear change`, `${d.name} میں کوئی واضح تبدیلی نہیں`);
+    way === "falling" ? t(`${d.name} is losing water`, `${d.ur} میں پانی کم ہو رہا ہے`)
+      : way === "rising" ? t(`${d.name} has gained water`, `${d.ur} میں پانی بڑھا ہے`)
+        : t(`${d.name} shows no clear change`, `${d.ur} میں کوئی واضح تبدیلی نہیں`);
   return (
     <>
       <section className="bg-paper">
@@ -30,15 +30,16 @@ export function DistrictView({ d, months, rain }: { d: District; months: [number
           <div>
             <p className="mb-2 text-soft">{d.province === "Punjab" ? t("Punjab", "پنجاب") : t("Khyber Pakhtunkhwa", "خیبر پختونخوا")}</p>
             <h1>{headline}</h1>
+            {playable && <Link href={`/play?d=${d.slug}`} className="btn mt-6">{t(`Farm ${d.name} for ten years`, `${d.ur} میں دس سال کھیتی کریں`)}</Link>}
           </div>
           <dl className="grid grid-cols-2 gap-6">
             <div>
               <dd dir="ltr" className="font-head text-4xl font-bold tabular-nums">{signed(d.all.per_year)} cm</dd>
-              <dt className="mt-1 text-[.95rem] text-soft">{t("a year since 2002", "ہر سال، 2002 سے")}<br /><span dir="ltr">({signed(d.all.low)} {t("to", "تا")} {signed(d.all.high)})</span></dt>
+              <dt className="mt-1 text-[.95rem] text-soft">{t("a year since 2002", "ہر سال، 2002 سے")}<br /><Range a={d.all.low} b={d.all.high} to={t("to", "تا")} /></dt>
             </div>
             <div>
               <dd dir="ltr" className="font-head text-4xl font-bold tabular-nums">{signed(d.since2015.per_year)} cm</dd>
-              <dt className="mt-1 text-[.95rem] text-soft">{t("a year since 2015", "ہر سال، 2015 سے")}<br /><span dir="ltr">({signed(d.since2015.low)} {t("to", "تا")} {signed(d.since2015.high)})</span></dt>
+              <dt className="mt-1 text-[.95rem] text-soft">{t("a year since 2015", "ہر سال، 2015 سے")}<br /><Range a={d.since2015.low} b={d.since2015.high} to={t("to", "تا")} /></dt>
             </div>
           </dl>
         </div>
@@ -46,12 +47,12 @@ export function DistrictView({ d, months, rain }: { d: District; months: [number
       <section className="wrap py-14">
         <h2>{t("Stored water, month by month", "ذخیرہ شدہ پانی، ماہ بہ ماہ")}</h2>
         <p className="mt-2 mb-6 max-w-2xl text-soft">{t("Centimetres of water compared with the 2004–2009 average. The dashed line is the trend. The satellites were not flying from mid-2017 to mid-2018, so the line jumps that gap.", "2004 تا 2009 کی اوسط کے مقابلے میں پانی، سینٹی میٹر میں۔ ٹوٹی لکیر رجحان ہے۔ 2017 کے وسط سے 2018 کے وسط تک سیٹلائٹ موجود نہیں تھے۔")}</p>
-        <LineChart points={months} unit="cm" label={`${d.name}: water storage since 2002`} trend={{ slope: d.all.per_year, at: [mid, mean] }} name={monthName} />
+        <DistrictFilm d={d} months={months} trend={{ slope: d.all.per_year, at: [mid, mean] }} />
       </section>
       <section className="wrap grid gap-12 lg:grid-cols-[1.4fr_1fr]">
         <div>
           <h2>{t("Rain each year", "ہر سال بارش")}</h2>
-          <p className="mt-2 text-soft">{t("Millimetres at the middle of the district, from NASA POWER.", "ضلع کے وسط میں بارش، ملی میٹر میں، ناسا پاور سے۔")}</p>
+          <p className="mt-2 text-soft">{t("Millimetres at the middle of the district, from NASA POWER.", "ضلع کے وسط میں بارش، ملی میٹر میں، ناسا پاور سے۔")}{" "}{t("The figures jump in 2020 in every district at once, so do not compare years before and after it.", "2020 میں ہر ضلع کے اعداد ایک ساتھ بڑھ جاتے ہیں، اس لیے اس سے پہلے اور بعد کے سالوں کا موازنہ نہ کریں۔")}</p>
           <div dir="ltr" className="mt-6 flex h-52 items-end gap-[3px]">
             {rain.map(([y, v]) => (
               <div key={y} className="group relative flex h-full flex-1 items-end" tabIndex={0} aria-label={`${y}: ${v} mm`}>

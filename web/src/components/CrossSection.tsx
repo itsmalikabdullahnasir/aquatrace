@@ -64,7 +64,7 @@ export function CrossSection({ districts, lastYear }: { districts: District[]; l
 
       <div className="wrap relative pt-5 pb-7">
         <div className="flex min-h-[62px] flex-wrap items-baseline gap-x-4 text-deep" aria-live="polite">
-          <Link href={`/district/${shown.slug}`} className="font-head text-2xl font-bold underline decoration-2 sm:text-3xl">{shown.name}</Link>
+          <Link href={`/district/${shown.slug}`} className="font-word font-head text-2xl font-bold underline decoration-2 sm:text-3xl">{lang === "ur" ? shown.ur : shown.name}</Link>
           <span className="text-lg font-medium" dir={lang === "ur" ? "rtl" : "ltr"}>
             <bdi>{signed(level(shown), 0)} cm</bdi> {t(`in ${year}, against the 2004–2009 average`, `${year} میں، 2004 تا 2009 کی اوسط کے مقابلے میں`)}
           </span>
@@ -81,7 +81,7 @@ export function CrossSection({ districts, lastYear }: { districts: District[]; l
                   href={`/district/${d.slug}`}
                   onMouseEnter={() => setActive(d.slug)}
                   onFocus={() => setActive(d.slug)}
-                  aria-label={`${d.name}: ${signed(cm, 0)} cm`}
+                  aria-label={`${lang === "ur" ? d.ur : d.name}: ${signed(cm, 0)} cm`}
                   className="relative flex-1 overflow-hidden rounded-b-md"
                   style={{ background: on ? "#2a120c" : "#3a1c14cc" }}
                 >

@@ -1,7 +1,10 @@
 import Link from "next/link";
 import { CrossSection } from "@/components/CrossSection";
 import { T } from "@/components/Lang";
+import { PlayTeaser } from "@/components/PlayTeaser";
+import { WaterFilm } from "@/components/WaterFilm";
 import { WaterMap } from "@/components/WaterMap";
+import { gameDistricts } from "@/lib/play";
 import { direction, districts, lastMonth, signed } from "@/lib/data";
 
 export default function Home() {
@@ -21,7 +24,10 @@ export default function Home() {
                 ur="سیٹلائٹ خلا سے پانی کا وزن کرتے ہیں۔ کسان اپنے کنویں میں اسے ناپتے ہیں۔ سال بدل کر پنجاب کے ہر ضلع کی تبدیلی دیکھیں۔"
               />
             </p>
-            <Link href="/my" className="btn justify-self-start"><T en="Add your well" ur="اپنا کنواں شامل کریں" /></Link>
+            <div className="flex flex-wrap gap-3">
+              <Link href="/play" className="btn"><T en="Play: ten years, one well" ur="کھیلیں: دس سال، ایک کنواں" /></Link>
+              <Link href="/my" className="btn btn-quiet"><T en="Add your well" ur="اپنا کنواں شامل کریں" /></Link>
+            </div>
           </div>
         </div>
       </section>
@@ -35,7 +41,7 @@ export default function Home() {
           <p>
             <T
               en={<>The fastest is <Link className="font-semibold text-water underline" href={`/district/${worst.slug}`}>{worst.name}</Link>, at {signed(worst.all.per_year)} cm of water a year since 2002. A centimetre here means a layer 1 cm deep over the whole district.</>}
-              ur={<>سب سے تیز کمی <Link className="text-water underline" href={`/district/${worst.slug}`}>{worst.name}</Link> میں ہے: 2002 سے ہر سال {signed(worst.all.per_year)} سینٹی میٹر پانی۔ ایک سینٹی میٹر کا مطلب پورے ضلع پر ایک سینٹی میٹر گہری تہہ ہے۔</>}
+              ur={<>سب سے تیز کمی <Link className="text-water underline" href={`/district/${worst.slug}`}>{worst.ur}</Link> میں ہے: 2002 سے ہر سال {signed(worst.all.per_year)} سینٹی میٹر پانی۔ ایک سینٹی میٹر کا مطلب پورے ضلع پر ایک سینٹی میٹر گہری تہہ ہے۔</>}
             />
           </p>
           <p className="text-soft">
@@ -47,6 +53,8 @@ export default function Home() {
         </div>
       </section>
 
+      <PlayTeaser d={gameDistricts.find((d) => d.slug === "okara") ?? gameDistricts[0]} count={gameDistricts.length} />
+      <WaterFilm names={Object.fromEntries(districts.map((d) => [d.slug, [d.name, d.ur]]))} />
       <WaterMap />
 
       <section className="wrap pt-16">
@@ -58,7 +66,7 @@ export default function Home() {
             return (
               <li key={d.slug} className="border-b border-line">
                 <Link href={`/district/${d.slug}`} className="flex items-center justify-between gap-3 py-2.5 hover:text-water">
-                  <span dir="ltr">{d.name}</span>
+                  <T en={d.name} ur={d.ur} />
                   <span dir="ltr" className={`tabular-nums ${way === "falling" ? "font-semibold text-clay" : way === "rising" ? "font-semibold text-water" : "text-soft"}`}>
                     {way === "unclear" ? <T en="unclear" ur="غیر واضح" /> : signed(d.all.per_year)}
                   </span>

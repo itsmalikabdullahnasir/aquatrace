@@ -8,12 +8,13 @@ export function Header() {
   const path = usePathname();
   const links = [
     ["/#map", t("Map", "نقشہ")],
+    ["/play", t("Play", "کھیلیں")],
     ["/tips", t("Save water", "پانی بچائیں")],
     ["/about", t("How it works", "طریقہ کار")],
   ];
   return (
     <header className="bg-paper">
-      <div className="wrap flex flex-wrap items-center gap-x-6 gap-y-1 py-3">
+      <div className="wrap flex flex-wrap items-center gap-x-3 sm:gap-x-6 gap-y-1 py-3">
         <Link href="/" className="flex items-center gap-2.5 font-head text-xl font-bold tracking-tight" dir="ltr">
           <svg width="22" height="30" viewBox="0 0 22 30" aria-hidden>
             <rect width="22" height="30" rx="4" fill="#a9572a" />
@@ -29,8 +30,8 @@ export function Header() {
             </Link>
           ))}
         </nav>
-        <div className="ms-auto flex items-center gap-2">
-          <button onClick={() => set(lang === "ur" ? "en" : "ur")} className="min-h-11 px-3 font-semibold hover:text-water" lang={lang === "ur" ? "en" : "ur"}>
+        <div className="ms-auto flex items-center gap-1 sm:gap-2">
+          <button onClick={() => set(lang === "ur" ? "en" : "ur")} className="min-h-11 px-2 font-semibold sm:px-3 hover:text-water" lang={lang === "ur" ? "en" : "ur"}>
             {lang === "ur" ? "English" : "اردو"}
           </button>
           <Link href="/my" className="btn">{t("My wells", "میرے کنویں")}</Link>

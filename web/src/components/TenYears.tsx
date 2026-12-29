@@ -1,15 +1,14 @@
 "use client";
-import { useRef, useSyncExternalStore } from "react";
+import { useRef } from "react";
 import { START_LEVEL, YEARS, meanRain, type GameDistrict, type YearLog } from "@/lib/game";
 import { useLang } from "./Lang";
+import { useNarrow } from "./narrow";
 import { PlantMarks } from "./Plant";
-
-const watch = (fn: () => void) => { const m = matchMedia("(max-width: 700px)"); m.addEventListener("change", fn); return () => m.removeEventListener("change", fn); };
 
 /** The whole game as one picture: ten columns of ground, with your water and the real water. */
 export function TenYears({ log, d, name }: { log: YearLog[]; d: GameDistrict; name: string }) {
   const { t, lang } = useLang();
-  const narrow = useSyncExternalStore(watch, () => matchMedia("(max-width: 700px)").matches, () => false);
+  const narrow = useNarrow();
   const svg = useRef<SVGSVGElement>(null);
   const [W, H, top] = narrow ? [390, 430, 118] : [1440, 540, 170];
   const pad = narrow ? 14 : 130;
