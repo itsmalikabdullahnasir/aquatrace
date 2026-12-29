@@ -6,6 +6,8 @@ Pakistan pumps out more groundwater than the rain and rivers put back, but few f
 
 > A student research project. Not a medical or official water-safety service. Get drinking water tested by PCRWR or another laboratory.
 
+![Home page: how full each district is against its 2004–2009 average](docs/home.png)
+
 ## What the data shows for three districts
 
 | District | Change per year since 2002 | Since 2015 | Last 12 months against 2004–2009 |
