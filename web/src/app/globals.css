@@ -1,26 +1,58 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --color-sky: #f3f7fc;
+  --color-paper: #ffffff;
+  --color-ink: #1b1f3b;
+  --color-soft: #565c7a;
+  --color-line: #d5ddea;
+  --color-water: #1746d1;
+  --color-water-light: #6f9bff;
+  --color-sand: #e2a550;
+  --color-clay: #a9572a;
+  --color-loam: #6b3520;
+  --color-deep: #3a1c14;
+  --font-body: var(--font-instrument), system-ui, sans-serif;
+  --font-head: var(--font-familjen), system-ui, sans-serif;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+html { background: var(--color-sky); color: var(--color-ink); scroll-behavior: smooth; }
+body { font-family: var(--font-body); font-size: 17px; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+h1, h2, h3 { font-family: var(--font-head); font-weight: 700; line-height: 1.08; letter-spacing: -0.02em; text-wrap: balance; }
+h1 { font-size: clamp(2.5rem, 6.2vw, 5rem); }
+h2 { font-size: clamp(1.75rem, 3.4vw, 2.6rem); }
+h3 { font-size: 1.25rem; letter-spacing: -0.01em; }
+p { text-wrap: pretty; }
+a { text-underline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--color-water); outline-offset: 2px; border-radius: 4px; }
+
+html[lang="ur"] body { font-family: var(--font-urdu), var(--font-instrument), sans-serif; line-height: 2.15; }
+html[lang="ur"] :is(h1, h2, h3) { font-family: var(--font-urdu), sans-serif; line-height: 1.75; letter-spacing: 0; }
+html[lang="ur"] h1 { font-size: clamp(2rem, 4.6vw, 3.6rem); }
+html[lang="ur"] h2 { font-size: clamp(1.5rem, 2.8vw, 2.1rem); }
+
+@layer components {
+  .wrap { width: min(1180px, 100% - 2.5rem); margin-inline: auto; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 46px; padding: .4rem 1.15rem; border-radius: 999px; background: var(--color-water); color: #fff; font-weight: 600; cursor: pointer; white-space: nowrap; transition: background .15s; }
+  .btn:hover { background: #0f36a8; }
+  .btn:disabled { opacity: .55; cursor: default; }
+  .btn-quiet { background: #fff; color: var(--color-ink); box-shadow: inset 0 0 0 1.5px var(--color-line); }
+  .btn-quiet:hover { background: #e9eff9; }
+  .field { display: block; width: 100%; min-height: 46px; padding: .5rem .8rem; border-radius: 10px; background: #fff; border: 1.5px solid #b9c4d8; font-size: 1rem; }
+  .field:focus { border-color: var(--color-water); outline: 2px solid #1746d133; }
+  .label { display: block; margin-bottom: .3rem; font-weight: 600; font-size: .95rem; }
+  .prose-page p, .prose-page li { max-width: 66ch; }
+  .prose-page h2 { margin: 2.6rem 0 .7rem; font-size: 1.65rem; }
+  .prose-page p + p { margin-top: .8rem; }
+  .prose-page a { color: var(--color-water); text-decoration: underline; }
+  .prose-page ul { list-style: disc; padding-inline-start: 1.3rem; display: grid; gap: .4rem; }
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
+input[type="range"].years { appearance: none; width: 100%; height: 28px; background: transparent; cursor: pointer; }
+input[type="range"].years::-webkit-slider-runnable-track { height: 4px; border-radius: 4px; background: #ffffff66; }
+input[type="range"].years::-moz-range-track { height: 4px; border-radius: 4px; background: #ffffff66; }
+input[type="range"].years::-webkit-slider-thumb { appearance: none; width: 26px; height: 26px; margin-top: -11px; border-radius: 50% 50% 50% 0; rotate: 135deg; background: #fff; border: 0; }
+input[type="range"].years::-moz-range-thumb { width: 24px; height: 24px; border-radius: 50%; background: #fff; border: 0; }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
-}
+.maplibregl-popup-content { font-family: var(--font-body); font-size: 15px; border-radius: 12px !important; padding: .8rem 1rem !important; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
