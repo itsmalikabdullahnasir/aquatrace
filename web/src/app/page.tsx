@@ -12,7 +12,7 @@ export default function Home() {
   return (
     <>
       <section className="bg-paper">
-        <div className="wrap grid items-end gap-6 pt-10 pb-10 md:grid-cols-[1.55fr_1fr] md:pt-16 md:pb-14">
+        <div className="wrap grid items-end gap-6 pt-8 pb-8 md:grid-cols-[1.7fr_1fr] md:pt-10 md:pb-10">
           <h1><T en="The water under Punjab is going down" ur="پنجاب کے نیچے پانی کم ہو رہا ہے" /></h1>
           <div className="grid gap-5">
             <p className="text-lg text-soft">
