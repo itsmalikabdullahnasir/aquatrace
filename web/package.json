@@ -1,16 +1,21 @@
 {
-  "name": "web",
+  "name": "aquatrace",
   "version": "0.1.0",
   "private": true,
   "scripts": {
+    "data": "node scripts/data.mjs",
+    "predev": "npm run data",
     "dev": "next dev",
+    "prebuild": "npm run data",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "typecheck": "npm run data && tsc --noEmit"
   },
   "dependencies": {
     "@neon/auth": "^0.10.0",
     "@neondatabase/serverless": "^1.2.2",
+    "h3-js": "^4.5.0",
     "maplibre-gl": "^6.23.1",
     "next": "16.5.3",
     "react": "19.3.1",
