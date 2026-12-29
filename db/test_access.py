@@ -64,7 +64,8 @@ def test_big_jump_is_marked_and_hidden(db):
     add = "insert into levels (well_id, measured_on, level_ft) values (%s, %s, %s) returning needs_check"
     assert db.execute(add, [w, "2025-01-01", 60]).fetchone()[0] is False
     assert db.execute(add, [w, "2025-06-01", 140]).fetchone()[0] is True
-    assert float(db.execute("select level_ft from public_wells where id = %s", [w]).fetchone()[0]) == 60
+    assert db.execute(add, [w, "2025-06-10", 62]).fetchone()[0] is False
+    assert float(db.execute("select level_ft from public_wells where id = %s", [w]).fetchone()[0]) == 62
 
 
 def test_only_an_admin_verifies_and_only_lab_reports(db):
