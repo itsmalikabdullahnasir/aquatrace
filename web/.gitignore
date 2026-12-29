@@ -43,5 +43,6 @@ next-env.d.ts
 # built from ../data
 src/generated/
 public/districts.geojson
+public/film.json
 public/map/
 !.env.example

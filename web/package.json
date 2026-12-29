@@ -10,7 +10,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "typecheck": "npm run data && tsc --noEmit"
+    "typecheck": "npm run data && tsc --noEmit",
+    "test": "node --test \"tests/*.mjs\""
   },
   "dependencies": {
     "@neon/auth": "^0.10.0",
