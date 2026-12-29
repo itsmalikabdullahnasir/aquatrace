@@ -4,6 +4,7 @@ export type Trend = { per_year: number; low: number; high: number };
 export type District = {
   slug: string;
   name: string;
+  ur: string;
   province: string;
   lon: number;
   lat: number;
