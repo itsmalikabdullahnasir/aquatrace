@@ -1,5 +1,5 @@
 // Turn ../data into the small JSON files the pages read.
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { copyFileSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 
 const read = (name) => readFileSync(new URL(`../../data/${name}`, import.meta.url), "utf8");
 const rows = (name) => read(name).trim().split(/\r?\n/).slice(1).map((line) => line.split(","));
@@ -28,3 +28,9 @@ out("rain.json", rain);
 out("shapes.json", geo);
 for (const f of geo.features) f.properties.per_year = trends[f.properties.slug].all.per_year;
 writeFileSync(new URL("../public/districts.geojson", import.meta.url), JSON.stringify(geo));
+
+// MapLibre loads its worker from a separate file.
+const dist = new URL("../node_modules/maplibre-gl/dist/", import.meta.url);
+mkdirSync(new URL("../public/map/", import.meta.url), { recursive: true });
+for (const name of readdirSync(dist))
+  if (/^maplibre-gl-(worker|shared)\.mjs$/.test(name)) copyFileSync(new URL(name, dist), new URL(`../public/map/${name}`, import.meta.url));

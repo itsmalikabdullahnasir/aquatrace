@@ -11,7 +11,7 @@ const SCALE = 6.2; // pixels per cm
 
 /** The ground cut open: one shaft per district, its water moving with the year. */
 export function CrossSection({ districts, lastYear }: { districts: District[]; lastYear: number }) {
-  const { t } = useLang();
+  const { t, lang } = useLang();
   const [year, setYear] = useState(lastYear);
   const [playing, setPlaying] = useState(false);
   const [active, setActive] = useState<string | null>(null);
@@ -65,13 +65,12 @@ export function CrossSection({ districts, lastYear }: { districts: District[]; l
       <div className="wrap relative pt-5 pb-7">
         <div className="flex min-h-[62px] flex-wrap items-baseline gap-x-4 text-deep" aria-live="polite">
           <Link href={`/district/${shown.slug}`} className="font-head text-2xl font-bold underline decoration-2 sm:text-3xl">{shown.name}</Link>
-          <span className="text-lg font-medium">
-            {signed(level(shown), 0)} cm {t(`in ${year}, against the 2004–2009 average`, `${year} میں، 2004 تا 2009 کی اوسط کے مقابلے میں`)}
+          <span className="text-lg font-medium" dir={lang === "ur" ? "rtl" : "ltr"}>
+            <bdi>{signed(level(shown), 0)} cm</bdi> {t(`in ${year}, against the 2004–2009 average`, `${year} میں، 2004 تا 2009 کی اوسط کے مقابلے میں`)}
           </span>
         </div>
 
         <div className="relative mt-2 h-[340px] sm:h-[400px]" onMouseLeave={() => setActive(null)}>
-          <div className="absolute inset-x-0 border-t-2 border-dashed border-white/80" style={{ top: TOP }} />
           <div className="flex h-full items-stretch gap-[2px] sm:gap-1.5">
             {shafts.map((d) => {
               const cm = level(d);
@@ -94,7 +93,8 @@ export function CrossSection({ districts, lastYear }: { districts: District[]; l
               );
             })}
           </div>
-          <span className="pointer-events-none absolute end-0 -translate-y-full rounded bg-white px-2 py-0.5 text-sm font-semibold text-ink" style={{ top: TOP - 4 }}>
+          <div className="pointer-events-none absolute inset-x-0 border-t-2 border-dashed border-white/80" style={{ top: TOP }} />
+          <span dir={lang === "ur" ? "rtl" : "ltr"} className="pointer-events-none absolute left-2 -translate-y-full rounded bg-white px-2 py-0.5 text-sm font-semibold text-ink" style={{ top: TOP - 4 }}>
             {t("2004–2009 average", "2004 تا 2009 کی اوسط")}
           </span>
         </div>
