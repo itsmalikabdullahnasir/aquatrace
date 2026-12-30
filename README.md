@@ -20,6 +20,12 @@ Pakistan pumps out more groundwater than the rain and rivers put back, but few f
 
 The rules are in `web/src/lib/game.ts` and checked by `npm test`. Scores stay on the player's device. The home page also plays all the satellite months as a film, with each district drawn as a hole in the ground.
 
+## Blocks of water
+
+![Punjab and KP as blocks of water, September 2026](docs/blocks.jpg)
+
+[aquatrace-pk.vercel.app/blocks](https://aquatrace-pk.vercel.app/blocks) shows every district as a block of water in 3D. The blocks sink and rise with the satellite months, the thin line marks the 2004–2009 average, and you can listen: one drop every three months, lower when the water is lower. The change is stretched about 400,000 times, and the bottom of a block has no meaning, because the satellites see only changes.
+
 ## What the data shows for three districts
 
 | District | Change per year since 2002 | Since 2015 | Last 12 months against 2004–2009 |

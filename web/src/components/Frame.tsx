@@ -9,6 +9,7 @@ export function Header() {
   const links = [
     ["/#map", t("Map", "نقشہ")],
     ["/play", t("Play", "کھیلیں")],
+    ["/blocks", t("3D", "تھری ڈی")],
     ["/tips", t("Save water", "پانی بچائیں")],
     ["/about", t("How it works", "طریقہ کار")],
   ];

@@ -45,6 +45,7 @@ export function WaterFilm({ names }: { names: Record<string, [string, string]> }
           <p className="mt-4 max-w-xl text-lg">
             {t("Each district is a hole in the ground. The more wall you see, the lower its water. The monsoon fills it, the dry months empty it, and over the years the east and the far north fill less.", "ہر ضلع زمین میں ایک گڑھا ہے۔ جتنی دیوار نظر آئے، پانی اتنا نیچے ہے۔ مون سون اسے بھرتا ہے، خشک مہینے خالی کرتے ہیں، اور برسوں میں مشرق اور دور شمال میں پانی کم لوٹتا ہے۔")}
           </p>
+          <Link href="/blocks" className="btn mt-5">{t("Turn it in 3D, with sound", "تھری ڈی میں، آواز کے ساتھ دیکھیں")}</Link>
         </div>
         <div className="md:col-start-2 md:row-span-3 md:row-start-1">
           <FilmMap
