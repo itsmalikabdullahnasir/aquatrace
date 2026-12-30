@@ -32,7 +32,7 @@ const random = (place, r) => {
 const GOOD = [
   [both, { wells: [[342, 130, 80]] }],
   [neighbour, { wells: [[57, 95, 50]] }],
-  [back, { wells: [[82, 95, 32]], pits: [[242, 36]], lined: false, crops: ["wheat", "pulses"] }],
+  [back, { wells: [[312.5, 88, 30]], pits: [[57.5, 24]], lined: false, crops: ["wheat", "pulses"] }],
   [salt, { wells: [[62, 60, 40], [232, 60, 40]] }],
   [dry, { wells: [[332, 80, 50]], pits: [[212, 36]] }],
 ];
@@ -42,11 +42,11 @@ test("the year's rain adds up, and most of it falls in the monsoon", () => {
   for (let d = 0; d < 365; d++) { all += u.wetness(d); if (d > 180 && d < 275) late += u.wetness(d); }
   assert.ok(Math.abs(all - 1) < 0.01 && late > 0.7);
 });
-test("every puzzle can be solved, and not by leaving things as they are", () => {
+test("every puzzle can be solved with all three drops, and not by leaving things as they are", () => {
   for (const [place, how] of GOOD) {
     const good = drops(place, plan(place, how)), idle = drops(place, lazy(place));
     console.log(place.id, "sensible", good, "lazy", idle);
-    assert.ok(good >= 1, place.id); assert.equal(idle, 0, place.id);
+    assert.equal(good, 3, place.id); assert.equal(idle, 0, place.id);
   }
 });
 test("a village keeps its water balance", () => {

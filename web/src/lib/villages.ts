@@ -21,7 +21,7 @@ export const PUZZLES: Place[] = [
     ...base, id: "back", years: 5, level: 16, far: { deep: 16, away: 500 }, budget: 200, canal: { x: 27.5 }, hands: [{ x: 182.5, deep: 16 }],
     lenses: [{ kind: CLAY, from: 120, to: 400, deep: 5, thick: 5 }],
     start: { wells: [{ id: 1, x: 252.5, deep: 30, rate: 90 }], pits: [], lined: true, crops: ["rice", "cane"] },
-    goals: [{ kind: "table", deep: 13.1 }, { kind: "harvest", coins: 125 }], par: { feet: 130, fell: -15 }, locked: {},
+    goals: [{ kind: "table", deep: 13.1 }, { kind: "harvest", coins: 125 }], par: { feet: 130, fell: -10.5 }, locked: {},
   },
   {
     ...base, id: "salt", years: 3, budget: 330, saltDeep: 28, canal: { x: 27.5 },
