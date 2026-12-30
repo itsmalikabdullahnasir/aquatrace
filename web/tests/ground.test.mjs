@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { CLAY, COARSE, Ground, SAND } from "../src/lib/ground.ts";
+import { CLAY, COARSE, Ground, SAND, SOILS } from "../src/lib/ground.ts";
 
 const plain = (nx, nz, soil = SAND) => new Uint8Array(nx * nz).fill(soil);
 const none = (nx) => new Float64Array(nx);
@@ -34,12 +34,12 @@ test("water is conserved: what came in, less what went out, is what is stored", 
 
 test("a pumped trench between two canals matches the Dupuit formula", () => {
   // K (H² - h²) = q x for steady flow to a full depth drain, each side carrying half the water.
-  const nx = 101, nz = 40, dx = 4, W = 100, H = 36, Q = 160;
+  const nx = 101, nz = 40, dx = 4, W = 100, H = 36, Q = 80, K = SOILS[SAND].kh;
   const g = new Ground({ nx, nz, dx, dz: 1, width: W, soil: plain(nx, nz), level: H, far: { level: H, away: 0 } });
   for (let n = 0; n < 1500; n++) g.step(5, none(nx), [{ col: 50, bottom: 0, screen: 40, rate: Q }]);
   const reach = 50.5 * dx;
   for (const i of [5, 20, 35, 45, 48]) {
-    const x = reach - (50 - i) * dx, h = Math.sqrt(H * H - (Q / W / 2 / 2) * 2 * (reach - Math.abs(50 - i) * dx));
+    const x = reach - (50 - i) * dx, h = Math.sqrt(H * H - (Q / W / 2 / K) * 2 * (reach - Math.abs(50 - i) * dx));
     assert.ok(x > 0 && share(H - g.table[i], H - h) < 0.05, `column ${i}: ${(H - g.table[i]).toFixed(3)} against ${(H - h).toFixed(3)}`);
   }
 });

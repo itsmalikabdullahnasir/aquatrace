@@ -257,7 +257,7 @@ export class Ground {
       const a = rz / pq;
       big = 0;
       for (let i = 0; i < nx; i++) for (let k = 0, n = i * nz; k <= top[i]; k++, n++) { head[n] += a * p[n]; r[n] -= a * q[n]; big = Math.max(big, Math.abs(r[n])); }
-      if (big < 4e-3) return;
+      if (big < 1e-3) return;
       const next = help(), b = next / rz;
       rz = next;
       for (let i = 0; i < nx; i++) for (let k = 0, n = i * nz; k <= top[i]; k++, n++) p[n] = z[n] + b * p[n];
