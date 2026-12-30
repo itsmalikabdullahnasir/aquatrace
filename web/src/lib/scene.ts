@@ -383,7 +383,7 @@ export function draw(g: Paper, w: number, h: number, ratio: number, v: View, fon
     if (dry) pill(g, v.words.dry, x + (i ? 14 : -14), Y(v.neighbourBore[i]) + 14, "#f5c400", "#1b1f3b", font, 12, v.words.rtl, i ? "right" : "left", w);
   });
   const wide = 9 * s + 2;
-  tube(f.well, v.bore, wide, true);
+  const empty = tube(f.well, v.bore, wide, true);
 
   // Pump house and the tank the water falls into.
   const pw = 20 * s;
@@ -428,5 +428,6 @@ export function draw(g: Paper, w: number, h: number, ratio: number, v: View, fon
     g.setLineDash([]);
     pill(g, v.words.real, f.well - 24 * s, y, "#ffffff", "#1b1f3b", font, size, v.words.rtl, "right", w);
   }
+  if (empty) pill(g, v.words.dry, f.well - 14 * s, Y(v.bore) + 14, "#f5c400", "#1b1f3b", font, size, v.words.rtl, "right", w);
   pill(g, v.words.you, f.well + 20 * s, Math.min(mine, h - 14), "#cfe0ff", "#1b1f3b", font, size, v.words.rtl, "left", w);
 }

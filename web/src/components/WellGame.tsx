@@ -61,7 +61,7 @@ export function WellGame({ districts, outlines }: { districts: GameDistrict[]; o
     setRunning(false);
     setLast(null);
     setStage("play");
-    requestAnimationFrame(() => box.current?.scrollIntoView({ block: "start" }));
+    requestAnimationFrame(() => { box.current?.scrollIntoView({ block: "start" }); box.current?.focus({ preventScroll: true }); });
   }
   function another() {
     const rest = districts.filter((x) => x.slug !== d.slug);
@@ -86,7 +86,7 @@ export function WellGame({ districts, outlines }: { districts: GameDistrict[]; o
     try { localStorage.setItem(KEY, JSON.stringify({ ...all, [d.slug]: top })); } catch { /* private window: play on without saving */ }
     setLast({ score, best: top });
     setStage("end");
-    requestAnimationFrame(() => box.current?.scrollIntoView({ block: "start" }));
+    requestAnimationFrame(() => { box.current?.scrollIntoView({ block: "start" }); box.current?.focus({ preventScroll: true }); });
   }
   const done = useRef(finish);
   useEffect(() => { done.current = finish; });
@@ -171,14 +171,14 @@ export function WellGame({ districts, outlines }: { districts: GameDistrict[]; o
 
   if (stage === "end" && last) {
     return (
-      <section ref={box} className="scroll-mt-0">
+      <section ref={box} tabIndex={-1} className="!outline-none">
         <TheEnd state={state} d={d} score={last.score} best={last.best} name={place(d)} again={() => begin(d)} another={another} choose={() => setStage("pick")} />
       </section>
     );
   }
 
   return (
-    <section ref={box} className="bg-paper pb-10">
+    <section ref={box} tabIndex={-1} className="bg-paper pb-10 !outline-none">
       <h1 className="sr-only">{t("Ten years, one well", "دس سال، ایک کنواں")}</h1>
       <div className="wrap flex flex-wrap items-center gap-x-7 gap-y-1 py-2.5">
         <p className="flex items-baseline gap-2.5 font-head"><span className="text-3xl font-bold tabular-nums sm:text-4xl">{year}</span><span className="font-word text-lg">{place(d)}</span></p>
@@ -324,7 +324,7 @@ function Told({ log, before, pump, t }: { log: YearLog; before?: YearLog; pump: 
         : !log.fed
           ? t("No food crop came in, so you bought food.", "کھانے کی فصل نہیں ہوئی، اس لیے اناج خریدنا پڑا۔")
           : log.joined > (before?.joined ?? 0)
-            ? t(`${log.joined} of 3 neighbours kept the limit with you.`, `3 میں سے ${log.joined} پڑوسیوں نے آپ کے ساتھ حد کا خیال رکھا۔`)
+            ? t(`${log.joined} of 3 neighbours kept the limit with you.`, `حد ماننے والے پڑوسی: 3 میں سے ${log.joined}۔`)
             : pump < 1 ? t("The water is close to the end of your bore.", "پانی آپ کے بور کے سرے کے قریب ہے۔") : "";
   return (
     <>

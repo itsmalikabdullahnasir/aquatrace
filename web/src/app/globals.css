@@ -26,11 +26,14 @@ p { text-wrap: pretty; }
 a { text-underline-offset: 3px; }
 :focus-visible { outline: 3px solid var(--color-water); outline-offset: 2px; border-radius: 4px; }
 
+:is(.btn, button, a[class*="rounded"]):focus-visible { border-radius: revert-layer; }
+
 html[lang="ur"] body { font-family: var(--font-urdu), var(--font-instrument), sans-serif; line-height: 2.15; }
 html[lang="ur"] :is(h1, h2, h3) { font-family: var(--font-urdu), sans-serif; line-height: 1.75; letter-spacing: 0; }
 html[lang="ur"] h1 { font-size: clamp(2rem, 4.6vw, 3.6rem); }
 html[lang="ur"] h2 { font-size: clamp(1.5rem, 2.8vw, 2.1rem); }
 
+html[lang="ur"] .text-lg { line-height: 2.1; }
 html[lang="ur"] .font-word { font-family: var(--font-urdu), sans-serif; letter-spacing: 0; }
 
 @layer components {
