@@ -25,10 +25,10 @@ export type View = {
 export const DEPTH = 118;
 const SPOTS = { n: [0.09, 0.855, 0.955], farm: [0.17, 0.715], house: 0.775 };
 export const surface = (h: number) => Math.round(h * 0.43);
-const clamp = (v: number, lo = 0, hi = 1) => Math.min(hi, Math.max(lo, v));
+export const clamp = (v: number, lo = 0, hi = 1) => Math.min(hi, Math.max(lo, v));
 const ease = (v: number) => { const x = clamp(v); return x * x * (3 - 2 * x); };
-const hash = (i: number) => { const x = Math.sin(i * 127.1 + 11.7) * 43758.5453; return x - Math.floor(x); };
-const mix = (a: string, b: string, k: number) => {
+export const hash = (i: number) => { const x = Math.sin(i * 127.1 + 11.7) * 43758.5453; return x - Math.floor(x); };
+export const mix = (a: string, b: string, k: number) => {
   const p = (c: string, i: number) => parseInt(c.slice(1 + i * 2, 3 + i * 2), 16);
   return `rgb(${[0, 1, 2].map((i) => Math.round(p(a, i) + (p(b, i) - p(a, i)) * clamp(k))).join(",")})`;
 };
@@ -51,10 +51,10 @@ export const levelAt = (before: number, after: number, t: number, hours: number)
 
 const season = (crop: Crop): [number, number] => (crop === "wheat" || crop === "pulses" ? [0, 0.42] : crop === "cane" ? [0, 0.95] : [0.3, 0.93]);
 
-type Paper = CanvasRenderingContext2D;
+export type Paper = CanvasRenderingContext2D;
 const sprites = new Map<string, HTMLCanvasElement>();
-const BOX = 46, TALL = 54, FOOT = 50;
-function sprite(crop: Crop, wilted: boolean, px: number) {
+export const BOX = 46, TALL = 54, FOOT = 50;
+export function sprite(crop: Crop, wilted: boolean, px: number) {
   const key = `${crop}${wilted}${px}`;
   let c = sprites.get(key);
   if (!c) {
@@ -100,7 +100,7 @@ function soil(g: Paper, w: number, h: number, top: number) {
 }
 let soilCache: { key: string; canvas: HTMLCanvasElement } | null = null;
 
-function pill(g: Paper, text: string, x: number, y: number, fill: string, ink: string, font: string, size: number, rtl: boolean, align: "left" | "right", w: number) {
+export function pill(g: Paper, text: string, x: number, y: number, fill: string, ink: string, font: string, size: number, rtl: boolean, align: "left" | "right", w: number) {
   g.font = `600 ${size}px ${font}`;
   g.direction = rtl ? "rtl" : "ltr";
   const tw = g.measureText(text).width + 14;
@@ -116,7 +116,7 @@ function pill(g: Paper, text: string, x: number, y: number, fill: string, ink: s
   g.direction = "ltr";
 }
 
-function house(g: Paper, x: number, y: number, s: number, wall: string) {
+export function house(g: Paper, x: number, y: number, s: number, wall: string) {
   g.fillStyle = wall;
   g.fillRect(x, y - 24 * s, 34 * s, 24 * s);
   g.fillStyle = "#00000022";
@@ -128,7 +128,7 @@ function house(g: Paper, x: number, y: number, s: number, wall: string) {
   g.fillStyle = "#3a1c14";
   g.fillRect(x + 17 * s, y - 16 * s, 6 * s, 6 * s);
 }
-function tree(g: Paper, x: number, y: number, s: number, lean: number) {
+export function tree(g: Paper, x: number, y: number, s: number, lean: number) {
   g.strokeStyle = "#5a3a22";
   g.lineWidth = 3 * s;
   g.beginPath();
