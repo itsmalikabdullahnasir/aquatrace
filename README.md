@@ -26,6 +26,16 @@ The rules are in `web/src/lib/game.ts` and checked by `npm test`. Scores stay on
 
 [aquatrace-pk.vercel.app/blocks](https://aquatrace-pk.vercel.app/blocks) shows every district as a block of water in 3D. The blocks sink and rise with the satellite months, the thin line marks the 2004–2009 average, and you can listen: one drop every three months, lower when the water is lower. The change is stretched about 400,000 times, and the bottom of a block has no meaning, because the satellites see only changes.
 
+## Under the village
+
+![A strong well pulls the fresh water down and the salty water up](docs/under.jpg)
+
+[aquatrace-pk.vercel.app/under](https://aquatrace-pk.vercel.app/under) is a slice of ground to play with. Drill wells to any depth, set the pumps, line the canal, dig a recharge pit and change the crops, and watch the water answer. There are five puzzles, a new village every day and free play, in English and Urdu.
+
+- **Computed:** `web/src/lib/ground.ts` solves groundwater flow on an 80 by 44 grid (finite differences, implicit steps of two days), with clay, sand, coarse sand and salty water at depth. `npm test` checks that water is conserved, that a still table stays still, and that a single well is within 6% of the Theis and Dupuit solutions.
+- **From sources:** [sand and clay values](https://www.aqtesolv.com/aquifer-tests/aquifer_properties.htm) (Domenico and Schwartz 1990, Morris and Johnson 1967) and [canal leaks before and after lining](https://doi.org/10.18488/ijsar.v11i3.3890) (14 canals in Punjab).
+- **Made up or simplified:** the villages, coins and drilling limits. A year takes seven seconds, the depth is stretched, and each well stands for a row of wells 100 m apart. It is not a tool for choosing where to drill.
+
 ## What the data shows for three districts
 
 | District | Change per year since 2002 | Since 2015 | Last 12 months against 2004–2009 |
@@ -65,7 +75,7 @@ cd web && npm install
 vercel env pull .env.local     # or fill in .env.example
 python ../db/migrate.py
 npm run dev
-npm test                       # the rules of the game
+npm test                       # the games and the groundwater solver
 ```
 
 `pytest db` checks the access rules against the real database and undoes everything it does.

@@ -10,6 +10,7 @@ export function Header() {
     ["/#map", t("Map", "نقشہ")],
     ["/play", t("Play", "کھیلیں")],
     ["/blocks", t("3D", "تھری ڈی")],
+    ["/under", t("Ground", "زمین")],
     ["/tips", t("Save water", "پانی بچائیں")],
     ["/about", t("How it works", "طریقہ کار")],
   ];
@@ -24,7 +25,7 @@ export function Header() {
           </svg>
           AquaTrace
         </Link>
-        <nav className="order-3 flex w-full gap-5 text-[.98rem] sm:order-none sm:w-auto">
+        <nav className="order-3 flex w-full justify-between gap-1 text-[.92rem] sm:order-none sm:w-auto sm:gap-5 sm:text-[.98rem]">
           {links.map(([href, label]) => (
             <Link key={href} href={href} className={`py-1.5 hover:text-water ${path === href ? "font-semibold text-water" : ""}`}>
               {label}

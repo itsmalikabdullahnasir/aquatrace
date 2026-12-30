@@ -2,6 +2,7 @@ import Link from "next/link";
 import { CrossSection } from "@/components/CrossSection";
 import { T } from "@/components/Lang";
 import { PlayTeaser } from "@/components/PlayTeaser";
+import { UnderTeaser } from "@/components/UnderTeaser";
 import { WaterFilm } from "@/components/WaterFilm";
 import { WaterMap } from "@/components/WaterMap";
 import { gameDistricts } from "@/lib/play";
@@ -54,6 +55,7 @@ export default function Home() {
       </section>
 
       <PlayTeaser d={gameDistricts.find((d) => d.slug === "okara") ?? gameDistricts[0]} count={gameDistricts.length} />
+      <UnderTeaser />
       <WaterFilm names={Object.fromEntries(districts.map((d) => [d.slug, [d.name, d.ur]]))} />
       <WaterMap />
 
