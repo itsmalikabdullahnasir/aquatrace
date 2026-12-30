@@ -8,6 +8,7 @@ AquaTrace shows how stored water is changing in Punjab and KP, from NASA satelli
 | Farmer pages, sign-in, offline readings | Done |
 | Monthly satellite job, rainfall | Done |
 | Public map, district pages, owner's chart | Done |
+| Game, month by month film, Urdu district names | Done |
 | Data checks, Urdu, README, example data | Done; the Urdu needs a native reader |
 
 ## Changes from the first brief

@@ -8,6 +8,18 @@ Pakistan pumps out more groundwater than the rain and rivers put back, but few f
 
 ![Home page: how full each district is against its 2004–2009 average](docs/home.png)
 
+## Play it
+
+**[Ten years, one well](https://aquatrace-pk.vercel.app/play)** puts you on a farm in one of 43 real districts, from 2010 to 2019. You choose the crops and the pumping hours, and decide whether to pay for drip lines, laser levelling, a recharge pit or a deeper bore. Three neighbours pump the same water, and you can agree a limit with them. The end screen draws your ten years beside what the satellites saw.
+
+![The game: a farm above the ground cut open, during the monsoon](docs/play.jpg)
+
+- **Real:** each district's yearly rain and stored water, from the files in `data/`. Farming as usual ends where the satellites say the district ended.
+- **From a source:** crop water needs and watering losses (FAO), laser levelling savings (a survey of 80 farms). All are linked on the page.
+- **Simplified for play:** coins, prices, depths, neighbours, and 1 cm of stored water moving the drawing 1 ft.
+
+The rules are in `web/src/lib/game.ts` and checked by `npm test`. Scores stay on the player's device. The home page also plays all the satellite months as a film, with each district drawn as a hole in the ground.
+
 ## What the data shows for three districts
 
 | District | Change per year since 2002 | Since 2015 | Last 12 months against 2004–2009 |
@@ -47,6 +59,7 @@ cd web && npm install
 vercel env pull .env.local     # or fill in .env.example
 python ../db/migrate.py
 npm run dev
+npm test                       # the rules of the game
 ```
 
 `pytest db` checks the access rules against the real database and undoes everything it does.
@@ -64,6 +77,7 @@ To make someone an admin who can check lab reports, add their id: `insert into a
 ## Limits
 
 - Satellite values are not groundwater alone, and not the depth of any well.
+- NASA POWER rain jumps in 2020 in every district at once, so years before and after it should not be compared. The game stops at 2019 for this reason.
 - Districts created after 2019 are missing.
 - Anyone can enter readings. Big jumps are marked, but a believable wrong number is not caught.
 - The Urdu has not been checked by a translator.
